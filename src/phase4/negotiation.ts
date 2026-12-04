@@ -381,10 +381,10 @@ export class Phase4NegotiationController {
     const outcome = anyEscalation
       ? 'escalate-to-human'
       : anyAllow
-      ? 'bounded-auto-accept'
-      : anyOptOut
-      ? 'auto-opt-out'
-      : 'auto-reject';
+        ? 'bounded-auto-accept'
+        : anyOptOut
+          ? 'auto-opt-out'
+          : 'auto-reject';
 
     const sharedCoarseInterests =
       !anyEscalation && matchedTerm === 'IEEE-7012:INTENT-PERSONALIZATION' && offer.coarseInterests
